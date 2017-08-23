@@ -1,0 +1,1 @@
+[Revuejs](https://github.com/dwqs/revuejs) 是一个轻巧的、便利的且针对 [Vuejs 2](https://github.com/vuejs/vue) 的状态管理工具.
