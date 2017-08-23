@@ -25,4 +25,47 @@ const moduleA = {
     }
 }
 ```
-Action 函数接受一个 `state` 参数和 `payload` 参数, `state` 是 `module` 当前的状态, `payload` 是调用者传递给 Action 函数的参数对象.
+Action 函数接受一个 `state` 参数和 `payload` 参数, `state` 是 `module` 当前的状态, `payload` 是调用者传递给 Action 函数的参数.
+
+### 在组件中分发 Action
+在 Vue 组件中, 需要使用 `mergeActions` 辅助函数将组件的 `methods` 映射为 `module.actions[action]` 调用（需要先在 Vue 实例中注入 `modules`）：
+```js
+import { mergeActions } from 'revuejs';
+
+export default {
+  // ...
+  methods: {
+    ...mergeActions([
+      'modulea.changeTitle'      // 映射 this.changeTitle() 为 modulea.actions['changeTitle']()
+    ]),
+    ...mergeActions({
+      updateTitle: 'modulea.changeTitle' // 映射 this.updateTitle() 为 modulea.actions['changeTitle']()
+    })
+  }
+}
+```
+### 组合 Actions
+当某个 Action 依赖于另一个 Action 的返回数据时, 利用 [async/await](https://tc39.github.io/ecmascript-asyncawait/) 可以按照下面的方式来组合使用 Actions:
+
+```js
+// ...
+
+actions: {
+        async changeTitle(state, payload){
+            const {title} = payload;
+            const {desc} = await changeDesc(state, payload);
+            return Object.assign({}, state, {
+                 title,
+                 desc
+            });
+        },
+        async changeDesc(state, payload){
+            const desc = await Promise.resolve('new description for moduleA');
+            return {
+               desc
+            }
+        }
+}
+
+// ...
+```
