@@ -42,3 +42,5 @@ const modules = new Modules({
 modules._rootState.modulea.state // -> moduleA 的状态
 modules._rootState.moduleb.state // -> moduleB 的状态
 ```
+
+需要注意的是, 每个 `module` 的 `namespace` 必修是唯一的且必须是以小写字母命名.
