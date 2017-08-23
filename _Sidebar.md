@@ -1,5 +1,5 @@
 * [Home](https://github.com/dwqs/revuejs/wiki)
-* [Introduction-介绍](https://github.com/dwqs/revuejs/wiki/Introduction)
+* [Introduction](https://github.com/dwqs/revuejs/wiki/Introduction)
 * [Modules](https://github.com/dwqs/revuejs/wiki/Modules)
 * [Getters](https://github.com/dwqs/revuejs/wiki/Getters)
 * [Actions](https://github.com/dwqs/revuejs/wiki/Actions)
