@@ -1,11 +1,11 @@
 Actions 是用于更新 `module state` 的地方, 可以是普通函数, 也可以是异步函数:
 
 ```js
-const moduleA = {
-    namespace: 'modulea',
+const moduleB = {
+    namespace: 'moduleb',
     state: {
-        title: 'the title of moduleA',
-        desc: 'some description for moduleA'
+        title: 'the title of moduleB',
+        desc: 'some description for moduleB'
     },
     actions: {
         changeTitle(state, payload){
@@ -17,7 +17,7 @@ const moduleA = {
             });
         },
         async changeDesc(state, payload){
-            const desc = await Promise.resolve('new description for moduleA');
+            const desc = await Promise.resolve('new description for moduleB');
             return {
                desc
             }
@@ -36,10 +36,10 @@ export default {
   // ...
   methods: {
     ...mergeActions([
-      'modulea.changeTitle'      // 映射 this.changeTitle() 为 modulea.actions['changeTitle']()
+      'moduleb.changeTitle'      // 映射 this.changeTitle() 为 modulea.actions['changeTitle']()
     ]),
     ...mergeActions({
-      updateTitle: 'modulea.changeTitle' // 映射 this.updateTitle() 为 modulea.actions['changeTitle']()
+      updateTitle: 'moduleb.changeTitle' // 映射 this.updateTitle() 为 modulea.actions['changeTitle']()
     })
   }
 }
@@ -53,7 +53,7 @@ export default {
 actions: {
         async changeTitle(state, payload){
             const {title} = payload;
-            const {desc} = await changeDesc(state, payload);
+            const {desc} = await this.actions.changeDesc(state, payload);
             return Object.assign({}, state, {
                  title,
                  desc
