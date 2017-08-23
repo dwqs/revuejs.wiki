@@ -1,5 +1,5 @@
 Modules 的概念来自 [vuex-modules](https://vuex.vuejs.org/en/modules.html). 为避免 `modules` 过于臃肿, 我们可以将 `modules` 分割成单一的**模块(module)**, 每个 `module` 有自己的 `namespace`、`state` 和 `actions`: 
-```
+```js
 const moduleA = {
     // must be unique and named with lower-case
     namespace: 'modulea',
