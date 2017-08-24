@@ -25,7 +25,7 @@ const moduleB = {
     }
 }
 ```
-Action 函数接受一个 `state` 参数和 `payload` 参数, `state` 是 `module` 当前的状态, `payload` 是调用者传递给 Action 函数的参数.
+Action 函数接受一个 `state` 参数和 `payload` 参数, `state` 是 `module` 当前的状态, `payload` 是调用者传递给 Action 函数的参数. Action 的返回值是一个对象, 这个对象可以是一个新的 `state` 对象或者需要被更新的 `state` 对象的一部分.
 
 ### 在组件中分发 Action
 在 Vue 组件中, 需要使用 `mergeActions` 辅助函数将组件的 `methods` 映射为 `module.actions[action]` 调用（需要先在 Vue 实例中注入 `modules`）：
