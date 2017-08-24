@@ -1,4 +1,4 @@
-[Revuejs](https://github.com/dwqs/revuejs) is a light-weight and handy state management for [Vuejs 2](https://github.com/vuejs/vue). Revuejs would be designed to simplify vuex's processes, not to replace vuex.  Vuex in the design concept is recommended to use the "one-way data flow" to manage the application of the idea, on its back, there is a set of normative models to constrain the application state changes:
+[Revuejs](https://github.com/dwqs/revuejs) is a light-weight and handy state management for [Vuejs 2](https://github.com/vuejs/vue). Revuejs would be designed to simplify vuex's processes, not to replace it.  Vuex in the design concept is recommended to use the "one-way data flow" to manage the application of the idea, on its back, there is a set of normative models to constrain the application state changes:
 
 [Revuejs](https://github.com/dwqs/revuejs) 是一个轻巧的、便利的且针对 [Vuejs 2](https://github.com/vuejs/vue) 的状态管理工具. Revusjs 的目的并不在于取代 [vuex](https://github.com/vuejs/vuex), 只是尝试去简化 vuex 的一些规范流程. vuex 在设计理念上是推荐使用"单向数据流"的思想来管理应用状态, 在其背后, 有一套规范模式来约束应用状态的改变: 
 
