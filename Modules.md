@@ -41,8 +41,8 @@ const modules = new Modules({
   moduleC
 });
 
-modules._rootState.modulea.state // -> moduleA 的状态
-modules._rootState.moduleb.state // -> moduleB 的状态
+modules._rootState.modulea.state // -> moduleA's state
+modules._rootState.moduleb.state // -> moduleB's state
 ```
 It should be noted that the `namespace` of each `module` must be unique and must be named in lowercase.
 
