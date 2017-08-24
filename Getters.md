@@ -28,7 +28,8 @@ import { mergeProps } from 'revuejs'
 export default {
   // ...
   computed: {
-    // mix the getters into computed with object spread operator
+    // mix the props into computed with object spread operator
+    // 使用对象展开运算符将 props 混入 computed 对象中
     ...mergeProps([
       'modulea.title',
       'modulea.desc',
