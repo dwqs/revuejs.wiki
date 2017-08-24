@@ -1,3 +1,5 @@
+The modules concept is from [vuex-modules](https://vuex.vuejs.org/en/modules.html). To avoid `modules` is too bloated, we can divide `modules` into a single **module*, each `module` has its own `namespace`, `state` and `actions`:
+
 Modules 的概念来自 [vuex-modules](https://vuex.vuejs.org/en/modules.html). 为避免 `modules` 过于臃肿, 我们可以将 `modules` 分割成单一的**模块(module)**, 每个 `module` 有自己的 `namespace`、`state` 和 `actions`: 
 ```js
 const moduleA = {
@@ -42,5 +44,6 @@ const modules = new Modules({
 modules._rootState.modulea.state // -> moduleA 的状态
 modules._rootState.moduleb.state // -> moduleB 的状态
 ```
+It should be noted that the `namespace` of each `module` must be unique and must be named in lowercase.
 
-需要注意的是, 每个 `module` 的 `namespace` 必修是唯一的且必须是以小写字母命名.
+需要注意的是, 每个 `module` 的 `namespace` 必须是唯一的且必须以小写字母命名.
